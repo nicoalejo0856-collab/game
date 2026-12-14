@@ -14,6 +14,6 @@ services:
       - path: /*
         name: X-Frame-Options
         value: SAMEORIGIN
-      - path: /index.html
+      - staticPublishPath: ./habilidades_blandas
         name: Cache-Control
         value: no-cache
