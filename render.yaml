@@ -3,7 +3,7 @@ services:
     runtime: static
     name: habilidades-blandas
     buildCommand: "true"
-    staticPublishPath: .
+    staticPublishPath: ./habilidades_blandas
     headers:
       - path: /*
         name: X-Content-Type-Options
@@ -14,6 +14,6 @@ services:
       - path: /*
         name: X-Frame-Options
         value: SAMEORIGIN
-      - staticPublishPath: ./habilidades_blandas
+      - path: /index.html
         name: Cache-Control
         value: no-cache
