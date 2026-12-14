@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#081521">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
-<style id="mainCss">:root{--bg:#081521;--bg2:#0d2232;--panel:#10283a;--panel2:#15324a;--line:#28506a;--ink:#eef5f9;--muted:#9fb7c7;--gold:#f4c64e;--amber:#ff9f43;--green:#3ddc97;--red:#ff6b6b;--display:"Barlow Condensed","Arial Narrow",sans-serif;--mono:"JetBrains Mono",monospace;--c:#f4c64e}
+<style id="mainCss">:root{--bg:#081521;--bg2:#0d2232;--panel:#10283a;--panel2:#15324a;--line:#28506a;--ink:#eef5f9;--muted:#c5d8e6;--gold:#f4c64e;--amber:#ff9f43;--green:#3ddc97;--red:#ff6b6b;--display:"Barlow Condensed","Arial Narrow",sans-serif;--mono:"JetBrains Mono",monospace;--c:#f4c64e}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 body{background:radial-gradient(1200px 600px at 80% -10%,#1d4a66 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#3a2a12 0,transparent 55%),var(--bg);min-height:100vh}
@@ -23,6 +23,26 @@ h1{font-size:clamp(34px,5vw,58px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size
 p{line-height:1.55}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .muted{color:var(--muted)}
+.skip-link{position:absolute;left:-999px;top:8px;z-index:100;background:var(--gold);color:#1b1405;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none}
+.skip-link:focus{left:12px;outline:3px solid #fff;outline-offset:2px}
+.kbd-hint{font:600 12px var(--mono);color:var(--muted);margin:8px 0 0}
+.kbd-hint kbd{display:inline-block;padding:1px 6px;border:1px solid var(--line);border-radius:5px;background:#0b2131;color:var(--ink);font:700 11px var(--mono)}
+.saga-link{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b2131;border:1px solid #3a6380;font-size:14.5px;line-height:1.5}
+.saga-link b{color:var(--gold)}
+.report{background:#fff;color:#173343;border-radius:6px;overflow:hidden;font-family:Barlow,system-ui,sans-serif}
+.report .rbar{display:flex;justify-content:space-between;align-items:center;background:#173343;padding:16px 22px;color:#fff}
+.report .rbar img{height:48px}.report .rbar span{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:#f4c64e}
+.report .rbody{padding:22px 26px}
+.report h2{text-align:center;color:#173343;font-size:26px;margin:4px 0 10px}
+.report .rname{text-align:center;font-size:clamp(22px,3.5vw,32px);font-weight:800;border-bottom:1px solid #d5dfe5;padding-bottom:12px;margin:10px 0 16px}
+.report table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 18px}
+.report th,.report td{border:1px solid #d5dfe5;padding:8px 10px;text-align:left;vertical-align:top}
+.report th{background:#eef3f6;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.report .ok{color:#17704a;font-weight:800}.report .mid{color:#a8641a;font-weight:800}
+.report .rcommit{background:#f8f6eb;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:12.5px}
+.report .rcommit b{display:block;margin-bottom:4px}.report .rcommit li{margin:3px 0}
+.report .rfoot{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#627583;border-top:1px solid #c9d5df;margin-top:14px;padding-top:10px}
+@media print{.report{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 /* barra superior */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px max(16px,calc(50% - 600px));background:rgba(8,21,33,.86);backdrop-filter:blur(10px);border-bottom:1px solid #1d3a50}
 .top img{height:40px;width:auto}
@@ -195,7 +215,7 @@ p{line-height:1.55}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.campus{min-height:340px}.mods{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.agenda,.dash{grid-template-columns:1fr}.wheelbox{grid-template-columns:1fr}}
 @media(max-width:620px){.top .ttl span,.prog .bar{display:none}.top img{height:30px}.top .ttl b{font-size:16px}.mods,.cards,.slots,.mgrid,.quad{grid-template-columns:1fr}.chat{grid-template-columns:1fr}.persona svg{width:100px;height:100px}.mem{grid-template-columns:repeat(3,1fr)}.mc>div{font-size:11.5px;padding:6px}.storygrid,.result{grid-template-columns:1fr}.table3d{grid-template-columns:1fr 1fr}.table3d>.mid{grid-column:1/-1;order:3}.mtop .mphoto{width:76px;height:76px}.panel{padding:16px}.cres,.cmods{grid-template-columns:1fr}.cert{padding:18px}.cert .cbar{margin:-18px -18px 16px}.cert .ctopi{display:none}}
-@media print{body{background:#fff!important}body>*:not(#printArea){display:none!important}#printArea{display:block!important}.cert{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{body{background:#fff!important}body>*:not(#printArea){display:none!important}#printArea{display:block!important}.cert,.report{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 #printArea{display:none}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -510,8 +530,9 @@ button.sm{padding:6px 10px;font-size:12.5px}
 <script src="js/three.min.js"></script>
 </head>
 <body>
-<header class="top"><img id="logoTop" alt="Meridian Consulting"><div class="ttl"><b>Escuela de habilidades blandas</b><span>Gestión Humana · Meridian Consulting Ltda.</span></div><div class="prog"><div class="bar"><i id="progBar" style="width:0"></i></div><span id="progTxt">0/6 módulos</span></div><button class="sec" id="muteBtn" aria-label="Sonido" style="padding:10px 12px">🔊</button><button class="sec" id="homeBtn">Campus</button></header>
-<main class="wrap" id="app"></main>
+<a class="skip-link" href="#app">Saltar al contenido</a>
+<header class="top" role="banner"><img id="logoTop" alt="Logo Meridian Consulting"><div class="ttl"><b>Escuela de habilidades blandas</b><span>Gestión Humana · Meridian Consulting Ltda.</span></div><div class="prog" aria-live="polite"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progBarWrap"><i id="progBar" style="width:0"></i></div><span id="progTxt">0/6 módulos</span></div><button class="sec" id="muteBtn" aria-label="Activar o silenciar sonido" style="padding:10px 12px" type="button">🔊</button><button class="sec" id="homeBtn" type="button" aria-label="Volver al campus">Campus</button></header>
+<main class="wrap" id="app" tabindex="-1"></main>
 <div id="printArea"></div>
 <script>
 const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARQAAABkCAMAAABw+z8+AAAAUVBMVEVMaXH////////////////////////////////////////////////////////////////////////////////////////////////////////JzkR1AAAAGnRSTlMA0GDgEPAwQIDAIJCgsFBw7ev39fbIrJiy8lfTSvUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAiuSURBVHic7Z1pY6u4DoYB7xjI7HMv//+HDra8WwamTZNO4f1yGsIiP5EleUlO1xlJMi/drUxy3TS924pvJmWgrIq+245vJYCy9uO7DflOWgDKyvi7LflOEuymUov3jsrwbku+k6ijst5UEtHppoLopoJJ31QQDTcVRDcVTENSr4hBamUk5XLt+sVT+duV/l5sflx4EOCo/LbW6q/bq/4CAr8gVFYmLzmSptLj+BWjsrLHuy18vRYScfwfpbL2Vwu6Ous6f+BU1ks5SxgUujD7+0pmOQhBOyrEImfi356uE1k4i87wO/SUovHjw2Er3/ixSpn4nlNPZo+aXYhKyoTJ0UUXpDKh+jJUKIlMtGkwVLQMK2PtNJ16tYVvUKzqFXCg4Dl4242z6Fea9xbJ0HNCvhVwQKLnm8FAsqbI55UcjwHo1BP9Jd1u3PycPHtsxrHKzIUVvFbbqLDYPtv3jlwHMj4O+ZMaGvHvU/IFykzro43gMSS5STSjcn078gHz6OPAxaTDTWXfP2t45ueWigzs/KdRwE7RiRyUVew9xE8Bf8A+2+b56ATpnvGkYEcaVQlEGoaj3/KVdyIPZW8t7bF+HArYtxMzPJQPP6HW0GDiPb6xH2EJruGhrKTpuuGUaDIVg0wlilbzxR4eXZuTbjyKQlPqKYi5IzxhKV2Zi8yCQRRhEo0dYrdbKP/82OK+wSQpDR2RIQy0osgjGDVOLN6SakIm7i+cWX2lgzJuJ2LBJyk4YuATM3KT3pkgdj5k3eTVWVdJ77DjVTQhAJc2GkZ4+txwgVZqHncvBCh03k5EGoI8gqrGbeB9iIC4N7gSrpFXiAvCFkrfe9NqgQEyQBkqU7yghJ6SI727v9y/0J4gGsZmXgmRr8XExVDb7lbIBisaeVQ7H7K2qDZAaOPceSije7xZKHDSyrnA3AXPU9rFlADFX9irXCSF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";
@@ -741,6 +762,14 @@ const STORY = {
   nego: ['Ricardo y la auditoría', [['ricardo', '¿Los datos técnicos? ¿Esta semana? Ni lo sueñes. 🙅‍♂️'], ['andres', '¿Y si le llevo empanadas? 🥟'], ['laura', 'Mejor entendamos qué necesita él.'], ['topi', 'Detrás de cada «no» se esconde un «porque». 🧊']]],
   final: ['¡Informe entregado!', [['cliente', '¡Recibí el informe! Matriz, a tiempo y sin errores. 👏'], ['ricardo', 'Y mi auditoría salió perfecta. Gana-gana. 🤝'], ['diego', 'Y yo por fin me tomé un café caliente. ☕'], ['andres', '¿Y las empanadas? 🥟'], ['topi', '¡Para celebrar! Eres un líder Meridian. 🎉🐹']]]
 };
+const SAGA_TIP = {
+  comm: 'Andrés oyó, pero no escuchó: sin parafrasear, la matriz se volvió un resumen.',
+  lider: 'Sin prioridades ni roles claros, el equipo se mueve… pero nadie avanza.',
+  plan: 'Cada «minutico» roba foco: priorizar es proteger lo importante.',
+  flex: 'Cuando cae el plan A, el líder ajusta con método y avisa a quien le afecta.',
+  result: '«Mejorar» no es una meta: hace falta número, fecha y seguimiento.',
+  nego: 'Detrás del «no» de Ricardo hay un interés: ahí nace el gana-gana.'
+};
 
 /* ================= Núcleo: estado, portada, flujo de módulos, evaluación y constancias ================= */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -811,7 +840,9 @@ const passed = id => (S.mods[id] || {}).quiz >= 4;
 const starHTML = n => `<span class="stars" aria-label="${n} de 3 estrellas">${[0, 1, 2].map(i => i < n ? '<b>★</b>' : '★').join('')}</span>`;
 function updateProg() {
   const done = MODS.filter(m => passed(m.id)).length;
-  $('#progTxt').textContent = `${done}/6 módulos`; $('#progBar').style.width = (done / 6 * 100) + '%';
+  $('#progTxt').textContent = `${done}/6 módulos`;
+  $('#progBar').style.width = (done / 6 * 100) + '%';
+  const wrap = $('#progBarWrap'); if (wrap) wrap.setAttribute('aria-valuenow', String(done));
 }
 /* ---------- utilidades de juego ---------- */
 function meterHTML(id, label, v, color) { return `<div class="meter"><small><span>${label}</span><span id="${id}V">${Math.round(v)}</span></small><div class="mb"><i id="${id}B" style="width:${v}%;background:${color || mColor(v)}"></i></div></div>`; }
@@ -834,11 +865,11 @@ function sfx(k) {
   } catch (e) {}
 }
 function face(key, cls = '', mood) {
-  if (key === 'topi') return `<span class="face ${cls} topif" data-face="topi"><img src="${TOPI.body}" alt="Topi"></span>`;
-  if (CAST[key] && CAST[key].emoji) return `<span class="face ${cls} mailic" data-face="${key}">${CAST[key].emoji}</span>`;
-  if (key === 'tu') return `<span class="face ${cls}" data-face="tu"><span class="you">TÚ</span></span>`;
-  const p = CAST[key] || {}; const src = FACES[key];
-  return `<span class="face ${cls}" data-face="${key}">${src ? `<img src="${src}" alt="${esc(p.name || '')}">` : avatar(key, mood || 'neutral')}${mood ? `<i class="fx">${{ feliz: '😄', neutral: '', preocupado: '😰', molesto: '😤', pensando: '🤔' }[mood] || mood}</i>` : ''}</span>`;
+  if (key === 'topi') return `<span class="face ${cls} topif" data-face="topi" role="img" aria-label="Topi"><img src="${TOPI.body}" alt="Topi, mascota de Meridian"></span>`;
+  if (CAST[key] && CAST[key].emoji) return `<span class="face ${cls} mailic" data-face="${key}" role="img" aria-label="${esc(CAST[key].name)}">${CAST[key].emoji}</span>`;
+  if (key === 'tu') return `<span class="face ${cls}" data-face="tu" role="img" aria-label="Tú"><span class="you">TÚ</span></span>`;
+  const p = CAST[key] || {}; const src = FACES[key]; const label = esc(p.name || key);
+  return `<span class="face ${cls}" data-face="${key}" role="img" aria-label="${label}">${src ? `<img src="${src}" alt="${label}">` : avatar(key, mood || 'neutral')}${mood ? `<i class="fx" aria-hidden="true">${{ feliz: '😄', neutral: '', preocupado: '😰', molesto: '😤', pensando: '🤔' }[mood] || mood}</i>` : ''}</span>`;
 }
 function setMood(root, key, mood) { const f = root.querySelector(`[data-face="${key}"]`); if (!f) return; f.querySelector('.fx')?.remove(); const e = { feliz: '😄', preocupado: '😰', molesto: '😤', pensando: '🤔' }[mood] || mood; if (e) f.insertAdjacentHTML('beforeend', `<i class="fx">${e}</i>`); f.classList.remove('bump'); void f.offsetWidth; f.classList.add('bump'); }
 function floatEmoji(target, e) { const r = target.getBoundingClientRect(); const s = document.createElement('span'); s.className = 'floaty'; s.textContent = e; s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + 8) + 'px'; document.body.appendChild(s); setTimeout(() => s.remove(), 1200); }
@@ -890,13 +921,14 @@ function renderHub() {
   </section>
   <div class="mods" id="mods">${MODS.map(cardHTML).join('')}</div>
   <div class="panel saga"><div><div class="eyebrow">📖 La saga del Informe Garza Azul</div><p class="muted" style="margin:4px 0 0">Cada módulo desbloquea un capítulo. ¡El final llega al aprobar los seis!</p></div><div class="chaps">${[...MODS.map(m => m.id), 'final'].map((k, i) => { const open = k === 'final' ? MODS.every(m => passed(m.id)) : (S.chap || {})[k]; return `<button class="chap ${open ? '' : 'lock'}" data-ch="${k}" ${open ? '' : 'disabled'} title="${STORY[k][0]}">${open ? (k === 'final' ? '🏆' : i + 1) : '🔒'}<small>${open ? STORY[k][0] : 'Bloqueado'}</small></button>`; }).join('')}</div></div>
-  <div class="panel final-card" style="margin-top:18px"><div><div class="eyebrow">Ruta completa</div><h3 style="margin:4px 0">Certificado integral de habilidades blandas</h3><p class="muted" style="margin:0">Se habilita cuando apruebes las evaluaciones de los seis módulos.</p></div>
-    <button id="finalCert" ${MODS.every(m => passed(m.id)) ? '' : 'disabled'}>🏆 Ver certificado integral</button></div>`;
+  <div class="panel final-card" style="margin-top:18px"><div><div class="eyebrow">Ruta completa</div><h3 style="margin:4px 0">Certificado integral y reporte GH</h3><p class="muted" style="margin:0">El certificado se habilita al aprobar los seis módulos. El reporte de Gestión Humana resume puntajes y compromisos.</p></div>
+    <div class="actions" style="margin:0">${MODS.every(m => passed(m.id)) ? '<button id="finalCert" type="button">🏆 Certificado integral</button><button class="sec" id="ghReport" type="button">📋 Reporte Gestión Humana</button>' : '<button id="finalCert" type="button" disabled>🏆 Ver certificado integral</button>'}</div></div>`;
   updateProg();
   $('#go').onclick = () => { if (setName()) { if (!S.storySeen) openStory(); else $('#mods').scrollIntoView({ behavior: 'smooth' }); } };
   $('#storyBtn').onclick = () => { if (setName()) openStory(); };
   $('#mods').onclick = e => { const b = e.target.closest('[data-open]'); if (b) openModule(b.dataset.open); };
   $('#finalCert').onclick = () => showFinalCert();
+  $('#ghReport')?.addEventListener('click', () => showGHReport());
   $$('[data-ch]').forEach(b => b.onclick = () => showChapter(b.dataset.ch));
   if (window.Campus) Campus.mount($('#campus'), id => openModule(id)); else campusFallback();
 }
@@ -904,8 +936,8 @@ function campusFallback() { $('#campus').insertAdjacentHTML('beforeend', `<div c
 function cardHTML(m) {
   const r = S.mods[m.id] || {}, st = stars(m.id);
   const status = passed(m.id) ? '<span class="badge ok">✓ Aprobado</span>' : r.quiz != null ? '<span class="badge mid">Repasar</span>' : r.step ? '<span class="badge mid">En curso</span>' : '<span class="badge">Nuevo</span>';
-  return `<article class="mcard" style="--c:${m.color}"><div class="mhead"><div class="mphoto" style="background-image:url(${PHOTOS[m.id]})"><span class="ic">${icon(m.icon)}</span></div><div><div class="day">Módulo ${m.n} · ${m.day}</div><h3>${m.title}</h3></div></div>
-    <p>${m.tag}. Juegos: <b>${m.g1.t}</b> y <b>${m.g2.t}</b>.</p><div class="mfoot">${starHTML(st)}${status}</div><button data-open="${m.id}">${passed(m.id) ? 'Repetir' : r.step ? 'Continuar' : 'Empezar'} →</button></article>`;
+  return `<article class="mcard" style="--c:${m.color}"><div class="mhead"><div class="mphoto" style="background-image:url(${PHOTOS[m.id]})" role="img" aria-label="Ilustración del módulo ${esc(m.title)}"><span class="ic" aria-hidden="true">${icon(m.icon)}</span></div><div><div class="day">Módulo ${m.n} · ${m.day}</div><h3>${m.title}</h3></div></div>
+    <p>${m.tag}. Juegos: <b>${m.g1.t}</b> y <b>${m.g2.t}</b>.</p><div class="mfoot">${starHTML(st)}${status}</div><button type="button" data-open="${m.id}" aria-label="${passed(m.id) ? 'Repetir' : r.step ? 'Continuar' : 'Empezar'} módulo ${esc(m.title)}">${passed(m.id) ? 'Repetir' : r.step ? 'Continuar' : 'Empezar'} →</button></article>`;
 }
 function setName() {
   const input = $('#pname');
@@ -953,7 +985,7 @@ function openModule(id) {
 }
 function renderStep() {
   if (typeof clearLive === 'function') clearLive(); const { m, step } = cur; window.scrollTo(0, 0);
-  $('#app').innerHTML = `<section class="panel" style="--c:${m.color}"><div class="mtop"><div class="mphoto" style="background-image:url(${PHOTOS[m.id]})"><span class="ic">${icon(m.icon)}</span></div><div style="flex:1;min-width:0"><div class="eyebrow" style="color:${m.color}">Módulo ${m.n} de 6 · ${m.day}</div><h2 style="margin:4px 0">${m.title}</h2><div class="muted">${m.tag}</div></div><button class="ghost" id="toHub">← Campus</button></div>
+  $('#app').innerHTML = `<section class="panel" style="--c:${m.color}" aria-labelledby="modTitle"><div class="mtop"><div class="mphoto" style="background-image:url(${PHOTOS[m.id]})" role="img" aria-label="Ilustración del módulo ${esc(m.title)}"><span class="ic" aria-hidden="true">${icon(m.icon)}</span></div><div style="flex:1;min-width:0"><div class="eyebrow" style="color:${m.color}">Módulo ${m.n} de 6 · ${m.day}</div><h2 id="modTitle" style="margin:4px 0">${m.title}</h2><div class="muted">${m.tag}</div></div><button type="button" class="ghost" id="toHub" aria-label="Volver al campus">← Campus</button></div>
     <nav class="steps" aria-label="Etapas">${STEPS.map((s, i) => `<span class="${i === step ? 'on' : i < step ? 'done' : ''}">${i < step ? '✓ ' : ''}${i + 1}. ${s}</span>`).join('')}</nav><div id="stage"></div></section>`;
   $('#toHub').onclick = renderHub;
   const st = $('#stage');
@@ -972,8 +1004,11 @@ function renderLearn(st) {
 }
 function playGame(n) {
   const { m } = cur, g = m['g' + n], st = $('#stage');
-  st.innerHTML = `<div class="gamehead"><div><div class="eyebrow" style="color:${m.color}">Juego ${n} de 2</div><h2 style="margin:4px 0">${g.t}</h2><p class="muted" style="margin:0">${g.d}</p></div></div><div class="howto">${topiSays('senala', HOW[m.id][n - 1], { size: 'xs', title: '¿Cómo se juega?' })}</div><div id="game"></div>`;
+  st.innerHTML = `<div class="gamehead"><div><div class="eyebrow" style="color:${m.color}">Juego ${n} de 2</div><h2 style="margin:4px 0">${g.t}</h2><p class="muted" style="margin:0">${g.d}</p></div></div><div class="howto">${topiSays('senala', HOW[m.id][n - 1], { size: 'xs', title: '¿Cómo se juega?' })}</div>
+    <p class="kbd-hint">Teclado: <kbd>Tab</kbd> para moverte, <kbd>Enter</kbd> o <kbd>Espacio</kbd> para activar, <kbd>Esc</kbd> vuelve al campus.</p>
+    <div id="game" role="region" aria-label="${esc(g.t)}"></div>`;
   GAMES[m.id][n - 1]($('#game'), score => gameDone(n, score));
+  later(() => bindGameKeys($('#game')), 50);
 }
 function gameDone(n, score) {
   const { m } = cur, r = modState(m.id); score = Math.round(clamp(score));
@@ -988,18 +1023,34 @@ function gameDone(n, score) {
 function renderQuiz(st) {
   const { m } = cur;
   const qs = m.quiz.map(([q, o, c, ex], i) => { const order = shuffle(o.map((t, j) => j)); return { q, o, c, ex, order, i }; });
+  const [sagaTitle] = STORY[m.id];
   st.innerHTML = `<div class="story">${topi('piensa', { size: 'xs' })}<p>5 preguntas. Meta: <b>4 aciertos o más</b> (80 %). Puedes repetirla las veces que quieras.</p></div>
-    <form id="qf">${qs.map(q => `<fieldset class="q"><legend>${q.i + 1}. ${q.q}</legend>${q.order.map(j => `<label><input type="radio" name="q${q.i}" value="${j}" required><span>${q.o[j]}</span></label>`).join('')}<div class="ex hidden" id="ex${q.i}"></div></fieldset>`).join('')}
-    <button type="submit">Calificar</button></form><div id="qres"></div>`;
+    <p class="kbd-hint">Teclado: elige con <kbd>1</kbd>–<kbd>3</kbd> dentro de cada pregunta y <kbd>Enter</kbd> para calificar.</p>
+    <form id="qf" aria-label="Evaluación del módulo">${qs.map(q => `<fieldset class="q" id="fs${q.i}"><legend>${q.i + 1}. ${q.q}</legend>${q.order.map((j, oi) => `<label><input type="radio" name="q${q.i}" value="${j}" required data-opt="${oi + 1}"><span>${q.o[j]}</span></label>`).join('')}<div class="ex hidden" id="ex${q.i}" role="status"></div></fieldset>`).join('')}
+    <button type="submit">Calificar</button></form><div id="qres" aria-live="polite"></div>`;
+  $('#qf').onkeydown = e => {
+    const fs = e.target.closest('fieldset.q'); if (!fs) return;
+    if (e.key >= '1' && e.key <= '3') {
+      const inp = fs.querySelector(`input[data-opt="${e.key}"]`); if (inp && !inp.disabled) { inp.checked = true; inp.focus(); e.preventDefault(); }
+    }
+  };
   $('#qf').onsubmit = e => {
     e.preventDefault(); let ok = 0;
-    qs.forEach(q => { const v = +new FormData(e.target).get('q' + q.i); const good = v === q.c; if (good) ok++; const ex = $('#ex' + q.i); ex.classList.remove('hidden'); ex.style.borderLeft = '4px solid ' + (good ? '#3ddc97' : '#ff6b6b'); ex.innerHTML = (good ? '✓ Correcto. ' : `✗ La respuesta es: <b>${q.o[q.c]}</b>. `) + q.ex; });
-    $$('#qf input').forEach(i => i.disabled = true); $('#qf button').classList.add('hidden');
+    qs.forEach(q => {
+      const v = +new FormData(e.target).get('q' + q.i); const good = v === q.c; if (good) ok++;
+      const ex = $('#ex' + q.i); ex.classList.remove('hidden'); ex.style.borderLeft = '4px solid ' + (good ? '#3ddc97' : '#ff6b6b');
+      ex.innerHTML = (good ? '✓ Correcto. ' : `✗ La respuesta es: <b>${q.o[q.c]}</b>. `) + q.ex +
+        ` <span class="muted">· En la saga: «${esc(sagaTitle)}».</span>`;
+    });
+    $$('#qf input').forEach(i => i.disabled = true); $('#qf button[type="submit"]').classList.add('hidden');
     const r = modState(m.id); r.quiz = Math.max(r.quiz ?? 0, ok); r.lastQuiz = ok; r.step = Math.max(r.step, 4); if (ok >= 4) r.date = r.date || new Date().toISOString(); save(); updateProg();
     if (ok >= 4) confetti(60);
+    const tip = SAGA_TIP[m.id] || 'Vuelve al capítulo de la saga para conectar la teoría con el caso.';
     $('#qres').innerHTML = `<div class="panel result" style="margin-top:14px"><div class="big">${ok}/5</div><div>${topiSays(ok >= 4 ? 'celebra' : 'triste', ok >= 4 ? '¡Aprobaste! Ahora escribe tu compromiso de aplicación.' : 'Te faltó poco. Lee las explicaciones y vuelve a intentarlo.', { size: 'sm', title: ok >= 4 ? 'Meta alcanzada' : 'Requiere refuerzo' })}
-      <div class="actions">${ok >= 4 ? '<button id="qnext">Mi compromiso →</button>' : '<button id="qagain">↻ Repetir evaluación</button><button class="sec" id="qlearn">Repasar el tema</button>'}</div></div></div>`;
+      <div class="saga-link"><div class="topi-says">${topi('cartel', { size: 'xs', sign: 'SAGA' })}<div class="topi-bubble"><b>Capítulo de la saga</b><p>«${esc(sagaTitle)}». ${tip}</p></div></div><div class="actions" style="margin-top:10px"><button type="button" class="sec" id="qsaga">📖 Ver capítulo</button></div></div>
+      <div class="actions">${ok >= 4 ? '<button type="button" id="qnext">Mi compromiso →</button>' : '<button type="button" id="qagain">↻ Repetir evaluación</button><button type="button" class="sec" id="qlearn">Repasar el tema</button>'}</div></div></div>`;
     $('#qres').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('#qsaga').onclick = () => showChapter(m.id);
     if (ok >= 4) $('#qnext').onclick = () => go(4); else { $('#qagain').onclick = () => go(3); $('#qlearn').onclick = () => go(0); }
   };
 }
@@ -1023,12 +1074,12 @@ function certModuleHTML(m) {
     <p>completó el módulo <b>${m.n}. ${m.title}</b> (${m.tag.toLowerCase()}) del programa de habilidades blandas para líderes de Meridian Consulting Ltda.: aprendizaje, dos juegos de simulación y evaluación de conocimientos.</p>
     <div class="cres"><div>Evaluación<strong>${r.quiz ?? 0} / 5</strong>${Math.round((r.quiz ?? 0) / 5 * 100)} % · meta 80 %</div><div>Juegos de simulación<strong>${g} / 100</strong>${starHTML(stars(m.id)).replace('class="stars"', 'class="stars" style="color:#ccc"')}</div><div>Estado<strong style="color:${ok ? '#17704a' : '#a8641a'}">${ok ? 'Aprobado' : 'Requiere refuerzo'}</strong>${ok ? 'Meta alcanzada' : 'Evaluación presentada'}</div></div>
     ${(r.commit || []).some(Boolean) ? `<div class="ccommit"><b>Compromiso de aplicación</b><ul>${m.commit.map((c, i) => r.commit[i] ? `<li>${c} <i>${esc(r.commit[i])}</i></li>` : '').join('')}</ul></div>` : ''}
-    <img class="ctopi" src="${TOPI.body}" alt=""><div class="cfoot"><span>Fecha: ${fmtDate(r.date)}</span><span>Código: GH-HB-${m.n}-${(S.name.length * 7919 + m.n * 31 + (r.quiz || 0)).toString(36).toUpperCase()}</span><span>Simulador de capacitación · los casos son ficticios</span></div></div>`;
+    <img class="ctopi" src="${TOPI.body}" alt="Topi, mascota de Meridian"><div class="cfoot"><span>Fecha: ${fmtDate(r.date)}</span><span>Código: GH-HB-${m.n}-${(S.name.length * 7919 + m.n * 31 + (r.quiz || 0)).toString(36).toUpperCase()}</span><span>Simulador de capacitación · los casos son ficticios</span></div></div>`;
 }
 function certPanel(html, title, back) {
   return `<div class="topi-slot" style="margin-bottom:12px">${topiSays(title.ok ? 'celebra' : 'piensa', title.ok ? '¡Lo lograste! Guarda tu constancia en PDF y compártela con Gestión Humana.' : 'Tu constancia muestra la participación. Aprueba la evaluación para que diga «Aprobado».', { size: 'sm', title: title.ok ? '¡Felicitaciones!' : 'Topi dice' })}</div>
     <div class="certwrap" id="certBox">${html}</div>
-    <div class="actions"><button id="print">🖨 Imprimir / guardar PDF</button><button class="sec" id="dl">⬇ Descargar constancia (HTML)</button>${back}</div>
+    <div class="actions"><button type="button" id="print">🖨 Imprimir / guardar PDF</button><button type="button" class="sec" id="dl">⬇ Descargar (HTML)</button>${back}</div>
     <p class="note">Para guardar el PDF, en el cuadro de impresión elige «Guardar como PDF».</p>`;
 }
 function bindCertButtons(name) {
@@ -1038,29 +1089,106 @@ function bindCertButtons(name) {
     try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = name.replace(/[^\wáéíóúñ-]+/gi, '_') + '.html'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
   };
 }
+function reportGHHTML() {
+  const last = MODS.map(m => S.mods[m.id]?.date).filter(Boolean).sort().pop();
+  const avgQ = MODS.reduce((a, m) => a + (S.mods[m.id]?.quiz || 0), 0) / MODS.length;
+  const tot = MODS.reduce((a, m) => a + stars(m.id), 0);
+  const ap = MODS.filter(m => passed(m.id)).length;
+  const rows = MODS.map(m => {
+    const r = S.mods[m.id] || {}, ok = passed(m.id), g1 = r.g1 ?? '—', g2 = r.g2 ?? '—';
+    const commits = (r.commit || []).map((c, i) => c ? `<li>${esc(m.commit[i])} <i>${esc(c)}</i></li>` : '').join('');
+    return `<tr><td><b>${m.n}. ${esc(m.title)}</b><br><span style="color:#627583">${esc(m.day)}</span></td>
+      <td>${r.quiz != null ? `${r.quiz}/5 (${Math.round(r.quiz / 5 * 100)} %)` : 'Sin presentar'}</td>
+      <td>J1: ${g1}<br>J2: ${g2}<br>${'★'.repeat(stars(m.id))}${'☆'.repeat(3 - stars(m.id))}</td>
+      <td class="${ok ? 'ok' : 'mid'}">${ok ? 'Aprobado' : (r.quiz != null ? 'Requiere refuerzo' : 'Pendiente')}</td>
+      <td>${commits ? `<ul class="rcommit" style="margin:0;padding-left:16px">${commits}</ul>` : '<span style="color:#8a9aab">Sin compromisos</span>'}</td></tr>`;
+  }).join('');
+  return `<div class="report"><div class="rbar"><img src="${LOGO}" alt="Logo Meridian Consulting"><span>Gestión Humana · Reporte de resultados</span></div>
+    <div class="rbody"><p style="letter-spacing:.12em;font-size:11px;font-weight:800;color:#8a6d16;text-align:center;margin:0">REPORTE PARA GESTIÓN HUMANA</p>
+    <h2>Escuela de habilidades blandas</h2>
+    <p style="text-align:center;color:#3e5363;margin:0">Participante</p>
+    <div class="rname">${esc(S.name || 'Sin nombre')}</div>
+    <div class="cres" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px">
+      <div style="background:#eef3f6;border-radius:8px;padding:12px;font-size:12px">Módulos aprobados<strong style="display:block;font-size:20px;margin-top:4px">${ap} / 6</strong></div>
+      <div style="background:#eef3f6;border-radius:8px;padding:12px;font-size:12px">Promedio evaluación<strong style="display:block;font-size:20px;margin-top:4px">${Math.round(avgQ / 5 * 100)} %</strong></div>
+      <div style="background:#eef3f6;border-radius:8px;padding:12px;font-size:12px">Estrellas<strong style="display:block;font-size:20px;margin-top:4px">${tot} / 18</strong></div>
+    </div>
+    <table><thead><tr><th>Módulo</th><th>Evaluación</th><th>Juegos</th><th>Estado</th><th>Compromisos</th></tr></thead><tbody>${rows}</tbody></table>
+    <p style="font-size:12.5px;color:#3e5363">Documento generado para seguimiento de capacitación. Los casos de la saga son ficticios. Puede imprimirse o enviarse por correo.</p>
+    <div class="rfoot"><span>Fecha del reporte: ${fmtDate()}</span><span>Última aprobación: ${last ? fmtDate(last) : '—'}</span><span>Código: GH-HB-REP-${(String(S.name || '').length * 104729 + tot).toString(36).toUpperCase()}</span></div>
+    </div></div>`;
+}
+function showGHReport() {
+  if (!setName()) { renderHub(); setTimeout(() => setName(), 40); return; }
+  if (window.Campus) Campus.stop(); cur = null; window.scrollTo(0, 0);
+  const name = `Reporte GH habilidades blandas - ${S.name}`;
+  $('#app').innerHTML = `<section class="panel" aria-labelledby="repT"><div class="eyebrow">Gestión Humana</div><h2 id="repT" style="margin:4px 0 12px">Reporte de resultados</h2>
+    <p class="muted">Resumen listo para imprimir, guardar en PDF o descargar y enviar por correo.</p>
+    <div class="certwrap" id="certBox">${reportGHHTML()}</div>
+    <div class="actions"><button type="button" id="print">🖨 Imprimir / guardar PDF</button><button type="button" class="sec" id="dl">⬇ Descargar reporte (HTML)</button>
+    ${MODS.every(m => passed(m.id)) ? '<button type="button" class="sec" id="toCert">🏆 Ver certificado</button>' : ''}<button type="button" class="ghost" id="hubR">← Campus</button></div>
+    <p class="note">Para lote: descarga el HTML o imprime a PDF y adjúntalo al correo de Gestión Humana.</p></section>`;
+  bindCertButtons(name);
+  $('#hubR').onclick = renderHub;
+  $('#toCert')?.addEventListener('click', () => showFinalCert());
+}
 function renderCert(st) {
   const { m } = cur, ok = passed(m.id);
   if (ok) confetti(70);
   const nextM = MODS.find(x => !passed(x.id));
   if (!nextM && !(S.chap || {}).final) later(() => showChapter('final'), 900);
-  st.innerHTML = certPanel(certModuleHTML(m), { ok }, `<button class="sec" id="back">${nextM ? 'Siguiente módulo: ' + nextM.short + ' →' : '🏆 Certificado integral'}</button><button class="ghost" id="hub2">← Campus</button>`);
+  const extra = nextM
+    ? `<button type="button" class="sec" id="back">Siguiente módulo: ${nextM.short} →</button><button type="button" class="ghost" id="hub2">← Campus</button>`
+    : `<button type="button" class="sec" id="back">🏆 Certificado integral</button><button type="button" id="toReport">📋 Reporte GH</button><button type="button" class="ghost" id="hub2">← Campus</button>`;
+  st.innerHTML = certPanel(certModuleHTML(m), { ok }, extra);
   bindCertButtons(`Constancia ${m.title} - ${S.name}`);
-  $('#back').onclick = () => nextM ? openModule(nextM.id) : showFinalCert(); $('#hub2').onclick = renderHub;
+  $('#back').onclick = () => nextM ? openModule(nextM.id) : showFinalCert();
+  $('#hub2').onclick = renderHub;
+  $('#toReport')?.addEventListener('click', () => showGHReport());
 }
 function showFinalCert() {
   if (window.Campus) Campus.stop(); cur = null; window.scrollTo(0, 0); confetti(140);
   const last = MODS.map(m => S.mods[m.id]?.date).filter(Boolean).sort().pop();
   const avgQ = MODS.reduce((a, m) => a + (S.mods[m.id]?.quiz || 0), 0) / 6, tot = MODS.reduce((a, m) => a + stars(m.id), 0);
-  const html = `<div class="cert"><div class="cbar"><img src="${LOGO}" alt="Meridian Consulting"><span>Gestión Humana · Programa de líderes</span></div>
+  const html = `<div class="cert"><div class="cbar"><img src="${LOGO}" alt="Logo Meridian Consulting"><span>Gestión Humana · Programa de líderes</span></div>
     <p style="letter-spacing:.15em;font-size:11px;font-weight:800;color:#8a6d16">CERTIFICADO INTEGRAL</p><h2>Habilidades blandas para líderes</h2><p>Se certifica que</p><div class="cname">${esc(S.name)}</div>
     <p>aprobó los seis módulos del programa de habilidades blandas de Meridian Consulting Ltda., con aprendizaje, simulaciones, rompecabezas y evaluación de conocimientos.</p>
     <div class="cmods">${MODS.map(m => `<div style="border-left:4px solid ${m.color}"><b>${m.n}. ${m.title}</b>Evaluación ${S.mods[m.id].quiz}/5 · ${'★'.repeat(stars(m.id))}${'☆'.repeat(3 - stars(m.id))}</div>`).join('')}</div>
     <div class="cres"><div>Promedio de evaluación<strong>${Math.round(avgQ / 5 * 100)} %</strong></div><div>Estrellas obtenidas<strong>${tot} / 18</strong></div><div>Estado<strong style="color:#17704a">Aprobado</strong>Ruta completa</div></div>
-    <img class="ctopi" src="${TOPI.body}" alt=""><div class="cfoot"><span>Fecha: ${fmtDate(last)}</span><span>Código: GH-HB-INT-${(S.name.length * 104729 + tot).toString(36).toUpperCase()}</span><span>Simulador de capacitación · los casos son ficticios</span></div></div>`;
-  $('#app').innerHTML = `<section class="panel">${certPanel(html, { ok: true }, '<button class="ghost" id="hub3">← Campus</button>')}</section>`;
-  bindCertButtons('Certificado integral habilidades blandas - ' + S.name); $('#hub3').onclick = renderHub;
+    <img class="ctopi" src="${TOPI.body}" alt="Topi, mascota de Meridian"><div class="cfoot"><span>Fecha: ${fmtDate(last)}</span><span>Código: GH-HB-INT-${(S.name.length * 104729 + tot).toString(36).toUpperCase()}</span><span>Simulador de capacitación · los casos son ficticios</span></div></div>`;
+  $('#app').innerHTML = `<section class="panel">${certPanel(html, { ok: true }, '<button type="button" id="toReport">📋 Reporte Gestión Humana</button><button type="button" class="ghost" id="hub3">← Campus</button>')}</section>`;
+  bindCertButtons('Certificado integral habilidades blandas - ' + S.name);
+  $('#hub3').onclick = renderHub;
+  $('#toReport').onclick = () => showGHReport();
 }
-document.addEventListener('DOMContentLoaded', () => { $('#logoTop').src = LOGO; const mb = $('#muteBtn'); const ms = () => mb.textContent = MUTE ? '🔇' : '🔊'; ms(); mb.onclick = () => { MUTE = !MUTE; try { localStorage.setItem('gh-mute', MUTE ? '1' : '0'); } catch (e) {} ms(); sfx('pop'); }; $('#homeBtn').onclick = renderHub; renderHub(); });
+function bindGameKeys(root) {
+  if (!root || root.dataset.keys === '1') return; root.dataset.keys = '1';
+  root.addEventListener('keydown', e => {
+    const t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && (t.matches('button,.opt,.chip,.chip2,.qd,.mc,.acard,.bubl,.target') || t.closest('.mc'))) {
+      if (t.tagName !== 'BUTTON' && t.tagName !== 'INPUT') { e.preventDefault(); t.click(); }
+    }
+  });
+  $$('button,.opt,.chip2,.qd,.acard,.bubl,.target', root).forEach(el => {
+    if (!el.hasAttribute('tabindex') && el.tagName !== 'BUTTON' && el.tagName !== 'INPUT') el.tabIndex = 0;
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  $('#logoTop').src = LOGO;
+  const mb = $('#muteBtn');
+  const ms = () => { mb.textContent = MUTE ? '🔇' : '🔊'; mb.setAttribute('aria-pressed', MUTE ? 'true' : 'false'); mb.setAttribute('aria-label', MUTE ? 'Activar sonido' : 'Silenciar sonido'); };
+  ms();
+  mb.onclick = () => { MUTE = !MUTE; try { localStorage.setItem('gh-mute', MUTE ? '1' : '0'); } catch (e) {} ms(); sfx('pop'); };
+  $('#homeBtn').onclick = renderHub;
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('.modal-back') && cur) { e.preventDefault(); renderHub(); }
+  });
+  renderHub();
+});
+document.addEventListener('click', e => {
+  const game = e.target.closest('#game,.opts,.matrix,.mem,.chips2,.acards,.bubbles');
+  if (game) bindGameKeys(game.closest('#game') || game);
+}, true);
 
 const HOW = {
   comm: ['Patricia habla y su mensaje <b>desaparece</b>. Escucha bien (¡ignora las notificaciones!) y luego elige lo que dijo.', 'Compara el mensaje original con el que le llegó a Valentina y <b>toca las palabras que cambiaron</b>.'],
